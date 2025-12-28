@@ -4,7 +4,7 @@ package tommy
 // map[string]map[string]any
 // the most external key is the section name
 // while the internal key is the variable name
-func Parse(input string) (parsedToml, error) {
+func Parse(input string) (ParsedToml, error) {
 	var (
 		parser *parser
 		err    error
