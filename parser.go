@@ -6,8 +6,8 @@ import (
 	"strconv"
 )
 
-// section will be empty for global variables like parsedToml[""][name] = "John"
-type parsedToml map[string]map[string]any // parsedToml[section][key] = value
+// section will be empty for global variables like ParsedToml[""][name] = "John"
+type ParsedToml map[string]map[string]any // ParsedToml[section][key] = value
 type storage map[string]any
 
 type parser struct {
@@ -48,9 +48,9 @@ func (p *parser) nextToken() error {
 	return nil
 }
 
-func (p *parser) parse() (parsedToml, error) {
+func (p *parser) parse() (ParsedToml, error) {
 	var (
-		result     parsedToml = make(parsedToml)
+		result     ParsedToml = make(ParsedToml)
 		curSection string     = ""
 		err        error
 	)
