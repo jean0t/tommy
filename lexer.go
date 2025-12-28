@@ -128,7 +128,7 @@ func (l *lexer) skipWhitespace() {
 	var ch rune
 	for l.pos < len(l.input) {
 		ch = l.current()
-		if unicode.IsSpace(ch) {
+		if ch == ' ' || ch == '\t' || ch == '\r' {
 			l.advance()
 		} else {
 			break
